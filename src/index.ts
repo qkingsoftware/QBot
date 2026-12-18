@@ -54,6 +54,63 @@ app.message(/Thanks Q/i, async ({ message, say }) => {
   }
 });
 
+app.message(/Thx Q/i, async ({ message, say }) => {
+  if (
+    message.subtype === undefined ||
+    message.subtype === 'bot_message' ||
+    message.subtype === 'file_share' ||
+    message.subtype === 'thread_broadcast'
+  ) {
+    await say({
+      text: 'np :3',
+      thread_ts: message.thread_ts || message.ts
+    });
+    await react(message, "heart");
+  }
+});
+
+app.message(/UwU/i, async ({ message, say }) => {
+  if (
+    message.subtype === undefined ||
+    message.subtype === 'bot_message' ||
+    message.subtype === 'file_share' ||
+    message.subtype === 'thread_broadcast'
+  ) {
+    await say({
+      text: 'UwU :3',
+      thread_ts: message.thread_ts || message.ts
+    });
+    await react(message, "heart");
+  }
+});
+
+// Coinflip
+app.message(/^!coinflip(?:\s+(heads|tails))?\b/i, async ({ message, context, say }) => {
+  if (
+    message.subtype === undefined ||
+    message.subtype === 'bot_message' ||
+    message.subtype === 'file_share' ||
+    message.subtype === 'thread_broadcast'
+  ) {
+    const guess = context.matches[1] ? context.matches[1].toLowerCase() : 'heads';
+
+    const result = Math.random() < 0.5 ? 'heads' : 'tails';
+    const emoji = result === 'heads' ? 'coinheads' : 'cointails';
+    const won = guess === result;
+
+    const resultLabel = result.charAt(0).toUpperCase() + result.slice(1);
+    const outcomeText = won ? 'you win keep your RAM :sob: ' : 'you lose, I take your RAM :ramm: !';
+
+    await say({
+      text: `Got ${resultLabel}, ${outcomeText}`,
+      thread_ts: message.thread_ts || message.ts,
+    });
+
+    await react(message, emoji);
+  }
+});
+
+
   await app.start(process.env.PORT || 3000);
 
   app.logger.info("QBot is running!");
